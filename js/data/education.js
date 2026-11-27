@@ -2,7 +2,7 @@ export const education = {
   Graduations: [
     {
       Place: "Anhembi Morumbi University",
-      Course: "Analysis and Systems Development",
+      Course: "Computer Science",
       From: new Date("2024-06-01"),
       To: new Date("2026-12-20"),
       Image: "assets/education/anhembimorumbi.jpg",
@@ -16,6 +16,10 @@ export const education = {
     // },
   ],
   Courses: [
+    {
+      Place: "Iterasys",
+      Course: ["Quality Assurance (QA) Certification - 2024"],
+    },
     {
       Place: "Self Taught",
       Course: ["TypeScript", "NodeJs", "TailwindCSS", "Git", "GitHub"],
