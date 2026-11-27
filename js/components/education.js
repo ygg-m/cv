@@ -21,7 +21,7 @@ const course = ({ Place, Course, Image }) => `
     tabindex="0"
   >
     <article class="row">
-      <img src="${esc(Image)}" alt="${esc(Place)}" class="course__img" />
+      ${Image ? `<img src="${esc(Image)}" alt="${esc(Place)}" class="course__img" />` : ""}
       <span class="row__line">${esc(Place)}</span>
     </article>
     <div class="collapse__content">

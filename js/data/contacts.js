@@ -9,7 +9,7 @@ export const contacts = {
       Icon: "mail",
     },
     Phone: {
-      Name: "+55 9 5283 1030",
+      Name: "+55 (11) 95283-1030",
       Link: "https://api.whatsapp.com/send?phone=5511952831030",
       Icon: "phone",
     },

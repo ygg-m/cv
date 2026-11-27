@@ -16,7 +16,7 @@ export const Footer = () => {
     <footer class="footer">
       <div>
         <h1 class="footer__logo">YG</h1>
-        <p class="footer__tagline">Designer & Developer</p>
+        <p class="footer__tagline">QA Tester & Developer</p>
         <p>Copyright © ${year} - All right reserved</p>
       </div>
       <div>
