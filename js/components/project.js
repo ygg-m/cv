@@ -1,0 +1,81 @@
+import { project } from "../data/project.js";
+import { icon } from "../icons.js";
+import { createElement, esc } from "../helpers.js";
+
+const VISIBLE_COUNT = 3;
+
+const iconLink = (href, name) => `
+  <a
+    href="${esc(href)}"
+    class="icon-link"
+  >
+    ${icon(name)}
+  </a>`;
+
+const card = ({ Thumbnail, Name, Description, Tags, GitHub, Behance, Link }) => `
+  <div class="card box">
+    <div>
+      <figure>
+        <img src="${esc(Thumbnail)}" alt="${esc(Name)}" />
+      </figure>
+
+      <div class="card__body">
+        <h2 class="card__title">${esc(Name)}</h2>
+        <p>${esc(Description)}</p>
+      </div>
+    </div>
+
+    <div class="card__tags">
+      ${Tags.map(
+        (tag) =>
+          `<span class="badge badge--tag">${esc(tag)}</span>`
+      ).join("")}
+    </div>
+
+    <div class="card__footer">
+      <div class="card__icons">
+        ${iconLink(GitHub, "github")}
+        ${Behance ? iconLink(Behance, "behance") : ""}
+      </div>
+      ${
+        Link === ""
+          ? `<a href="#Projects" class="card__soon">Comming Soon!</a>`
+          : `<a href="${esc(Link)}" class="card__live">See it Live →</a>`
+      }
+    </div>
+  </div>`;
+
+export const Project = () => {
+  const section = createElement(`
+    <section class="section section--alt" id="Projects">
+      <div class="section__frame">
+        <div class="section__body">
+          <h1 class="title">Projects</h1>
+          <div class="grid-projects" data-cards></div>
+          <button
+            class="toggle-btn"
+            data-toggle
+          ></button>
+        </div>
+      </div>
+    </section>
+  `);
+
+  const cards = section.querySelector("[data-cards]");
+  const toggle = section.querySelector("[data-toggle]");
+  let showMore = false;
+
+  const render = () => {
+    const visible = showMore ? project : project.slice(0, VISIBLE_COUNT);
+    cards.innerHTML = visible.map(card).join("");
+    toggle.textContent = showMore ? "Show Less" : "Show More";
+  };
+
+  toggle.addEventListener("click", () => {
+    showMore = !showMore;
+    render();
+  });
+
+  render();
+  return section;
+};

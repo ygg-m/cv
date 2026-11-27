@@ -1,0 +1,68 @@
+export const project = [
+  {
+    Thumbnail: "assets/projects/angular-todo.png",
+    Name: "Angular To-Do w/ Authentication",
+    Description: "Todo App with authentication using Angular 17 and Firebase.",
+    Tags: ["Angular", "TypeScript", "Firebase", "Tailwind CSS"],
+    GitHub: "https://github.com/ygg-m/angular-todo",
+    Behance: "",
+    Link: "https://ygg-todo.web.app/",
+  },
+  {
+    Thumbnail: "assets/projects/fginputtranslator.png",
+    Name: "Fight Game Input Translator",
+    Description: "App that converts numeral inputs into visual inputs.",
+    Tags: ["React", "JavaScript", "Tailwind CSS", "React Router"],
+    GitHub: "https://github.com/ygg-m/fg-input-translator",
+    Behance: "",
+    Link: "https://ygg-m.github.io/fg-input-translator/",
+  },
+  // {
+  //   Thumbnail: "assets/projects/yggxiv.png",
+  //   Name: "Ygg XIV",
+  //   Description:
+  //     "Get data from xivapi.com and oprganize it to show ranking, stats and more about Guilds and Characters from Final Fantasy XIV.",
+  //   Tags: ["React", "TypeScript", "Tailwind CSS", "React Router"],
+  //   GitHub: "https://github.com/ygg-m/yggxiv",
+  //   Behance: "",
+  //   Link: "",
+  // },
+  {
+    Thumbnail: "assets/projects/jspokedex.png",
+    Name: "Pokédex",
+    Description: "Get data from PokéAPI to create a dinamic Pokédex.",
+    Tags: ["JavaScript", "HTML", "CSS"],
+    GitHub: "https://github.com/ygg-m/js-pokedex",
+    Behance: "",
+    Link: "https://ygg-m.github.io/js-pokedex/",
+  },
+  {
+    Thumbnail: "assets/projects/todo.png",
+    Name: "To-Do App",
+    Description: "Simple To-Do App to track your goals.",
+    Tags: ["JavaScript", "HTML", "CSS"],
+    GitHub: "https://github.com/ygg-m/to-do-app",
+    Behance: "",
+    Link: "https://ygg-m.github.io/to-do-app/",
+  },
+  {
+    Thumbnail: "assets/projects/angularblog.png",
+    Name: "Angular Blog",
+    Description:
+      "Fun project made in Angular with the objective of learning more about the Framework.",
+    Tags: ["Angular", "TypeScript"],
+    GitHub: "https://github.com/ygg-m/angular-blog",
+    Behance: "",
+    Link: "https://ygg-m.github.io/angular-blog/",
+  },
+  {
+    Thumbnail: "assets/projects/angularbuzzfeed.png",
+    Name: "Angular Buzzfeed",
+    Description:
+      "Fun project made in Angular with the objective of learning more about the Framework.",
+    Tags: ["Angular", "TypeScript"],
+    GitHub: "https://github.com/ygg-m/angular-buzzfeed",
+    Behance: "",
+    Link: "https://angular-buzzfeed.netlify.app/",
+  },
+];
