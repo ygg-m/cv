@@ -6,10 +6,13 @@ import { Hero } from "./components/hero.js";
 import { Navbar } from "./components/navbar.js";
 import { Profile } from "./components/profile.js";
 import { Project } from "./components/project.js";
+import { onLangChange } from "./i18n.js";
 
-document
-  .getElementById("app")
-  .append(
+const app = document.getElementById("app");
+
+const render = () => {
+  const { scrollX, scrollY } = window;
+  app.replaceChildren(
     Navbar(),
     Hero(),
     Profile(),
@@ -19,3 +22,8 @@ document
     Contact(),
     Footer()
   );
+  window.scrollTo(scrollX, scrollY);
+};
+
+onLangChange(render);
+render();

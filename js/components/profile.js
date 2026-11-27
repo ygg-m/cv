@@ -1,5 +1,6 @@
 import { ProfileData } from "../data/profile.js";
 import { createElement, esc, getAge } from "../helpers.js";
+import { t, tr } from "../i18n.js";
 
 const quoteIcon = (extraClass = "") => `
   <svg
@@ -71,14 +72,14 @@ const personal = () => {
   return `
     <div class="personal">
       <div class="personal__col personal__col--labels">
-        <span class="${labelClass}">Name</span>
-        <span class="${labelClass}">Age</span>
-        <span class="${labelClass}">From</span>
+        <span class="${labelClass}">${t("name")}</span>
+        <span class="${labelClass}">${t("age")}</span>
+        <span class="${labelClass}">${t("from")}</span>
       </div>
       <div class="personal__col">
         <span class="personal__value personal__value--accent">${esc(Name)}</span>
-        <span class="personal__value">${getAge(Today, Birthday)} years</span>
-        <span class="personal__value">${esc(`${City}, ${Country}`)}</span>
+        <span class="personal__value">${getAge(Today, Birthday)} ${t("years")}</span>
+        <span class="personal__value">${esc(`${City}, ${tr(Country)}`)}</span>
       </div>
     </div>`;
 };
@@ -87,8 +88,7 @@ const quote = () => `
   <div class="quote">
     ${quoteIcon()}
     <div class="quote__text">
-      <strong>Creativity</strong> is just <strong>connecting</strong> things.
-      
+      ${t("quote")}
     </div>
     <div class="quote__end">
       ${quoteIcon("quote__mark--flip")}
@@ -103,7 +103,7 @@ const skill = (icon, name, list) => `
     </div>
     <div class="skill__list">
       ${list
-        .map((item) => `<div class="badge badge--skill">${esc(item)}</div>`)
+        .map((item) => `<div class="badge badge--skill">${esc(tr(item))}</div>`)
         .join("")}
     </div>
   </div>`;
@@ -127,16 +127,16 @@ export const Profile = () => {
             ${quote()}
             <div class="divider"></div>
             <div class="skills">
-              ${skill(qaIcon, "QA", QA)}
+              ${skill(qaIcon, t("skillQA"), QA)}
               <div class="divider divider--vertical"></div>
-              ${skill(codeIcon, "Code", Code)}
+              ${skill(codeIcon, t("skillCode"), Code)}
             </div>
           </div>
         </article>
         <img
           class="profile__photo"
           src="${esc(Picture)}"
-          alt="Profile Picture"
+          alt="${esc(t("profilePicAlt"))}"
         />
       </div>
     </section>

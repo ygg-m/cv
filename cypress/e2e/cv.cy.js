@@ -140,6 +140,25 @@ describe("CV website", () => {
     });
   });
 
+  describe("language switch", () => {
+    it("defaults to English and switches to PT-BR and back", () => {
+      cy.get("html").should("have.attr", "lang", "en");
+      cy.get("[data-lang-switch]").should("have.attr", "aria-checked", "false");
+
+      cy.get("[data-lang-switch]").click();
+      cy.get("[data-lang-switch]").should("have.attr", "aria-checked", "true");
+      cy.get("html").should("have.attr", "lang", "pt-BR");
+      cy.contains(".navbar__link", "Projetos").should("exist");
+      cy.get(".hero__role").should("have.text", "Analista de QA Sênior");
+
+      cy.reload();
+      cy.get("html").should("have.attr", "lang", "pt-BR");
+
+      cy.get("[data-lang-switch]").click();
+      cy.get(".hero__role").should("have.text", "Senior QA Tester");
+    });
+  });
+
   describe("responsive", () => {
     ["iphone-x", [1280, 800]].forEach((vp) => {
       it(`renders sections at ${vp}`, () => {

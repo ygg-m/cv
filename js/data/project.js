@@ -2,7 +2,7 @@ export const project = [
   {
     Thumbnail: "assets/projects/angular-todo.png",
     Name: "Angular To-Do w/ Authentication",
-    Description: "Todo App with authentication using Angular 17 and Firebase.",
+    Description: { en: "Todo App with authentication using Angular 17 and Firebase.", pt: "App de tarefas com autenticação usando Angular 17 e Firebase." },
     Tags: ["Angular", "TypeScript", "Firebase", "Tailwind CSS"],
     GitHub: "https://github.com/ygg-m/angular-todo",
     Behance: "",
@@ -11,7 +11,7 @@ export const project = [
   {
     Thumbnail: "assets/projects/fginputtranslator.png",
     Name: "Fight Game Input Translator",
-    Description: "App that converts numeral inputs into visual inputs.",
+    Description: { en: "App that converts numeral inputs into visual inputs.", pt: "App que converte inputs numéricos em inputs visuais." },
     Tags: ["React", "JavaScript", "Tailwind CSS", "React Router"],
     GitHub: "https://github.com/ygg-m/fg-input-translator",
     Behance: "",
@@ -30,7 +30,7 @@ export const project = [
   {
     Thumbnail: "assets/projects/jspokedex.png",
     Name: "Pokédex",
-    Description: "Get data from PokéAPI to create a dinamic Pokédex.",
+    Description: { en: "Get data from PokéAPI to create a dynamic Pokédex.", pt: "Usa dados da PokéAPI para criar uma Pokédex dinâmica." },
     Tags: ["JavaScript", "HTML", "CSS"],
     GitHub: "https://github.com/ygg-m/js-pokedex",
     Behance: "",
@@ -39,7 +39,7 @@ export const project = [
   {
     Thumbnail: "assets/projects/todo.png",
     Name: "To-Do App",
-    Description: "Simple To-Do App to track your goals.",
+    Description: { en: "Simple To-Do App to track your goals.", pt: "App de tarefas simples para acompanhar suas metas." },
     Tags: ["JavaScript", "HTML", "CSS"],
     GitHub: "https://github.com/ygg-m/to-do-app",
     Behance: "",
@@ -48,8 +48,10 @@ export const project = [
   {
     Thumbnail: "assets/projects/angularblog.png",
     Name: "Angular Blog",
-    Description:
-      "Fun project made in Angular with the objective of learning more about the Framework.",
+    Description: {
+      en: "Fun project made in Angular with the objective of learning more about the Framework.",
+      pt: "Projeto divertido feito em Angular com o objetivo de aprender mais sobre o framework.",
+    },
     Tags: ["Angular", "TypeScript"],
     GitHub: "https://github.com/ygg-m/angular-blog",
     Behance: "",
@@ -58,8 +60,10 @@ export const project = [
   {
     Thumbnail: "assets/projects/angularbuzzfeed.png",
     Name: "Angular Buzzfeed",
-    Description:
-      "Fun project made in Angular with the objective of learning more about the Framework.",
+    Description: {
+      en: "Fun project made in Angular with the objective of learning more about the Framework.",
+      pt: "Projeto divertido feito em Angular com o objetivo de aprender mais sobre o framework.",
+    },
     Tags: ["Angular", "TypeScript"],
     GitHub: "https://github.com/ygg-m/angular-buzzfeed",
     Behance: "",
