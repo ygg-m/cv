@@ -9,7 +9,7 @@ export const Hero = () =>
           <h1 class="hero__name">
             Ygor Goulart
           </h1>
-          <p class="hero__role">Developer & Designer</p>
+          <p class="hero__role">Senior QA Tester</p>
           <a
             href="#Projects"
             class="hero__cta"
