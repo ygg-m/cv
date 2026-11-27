@@ -1,17 +1,4 @@
-const monthNames = [
-  "Jan",
-  "Feb",
-  "Mar",
-  "Apr",
-  "May",
-  "Jun",
-  "Jul",
-  "Aug",
-  "Sep",
-  "Oct",
-  "Nov",
-  "Dec",
-];
+import { t } from "./i18n.js";
 
 export const getAge = (today, birthday) => {
   const diffInMs = today.getTime() - birthday.getTime();
@@ -21,7 +8,7 @@ export const getAge = (today, birthday) => {
 };
 
 export const getMonthYear = (date) => {
-  const month = monthNames[date.getMonth()];
+  const month = t("months")[date.getMonth()];
   const year = date.getFullYear();
 
   return `${month}/${year}`;
