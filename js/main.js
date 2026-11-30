@@ -22,7 +22,7 @@ const render = () => {
     Contact(),
     Footer()
   );
-  window.scrollTo(scrollX, scrollY);
+  window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
 };
 
 onLangChange(render);

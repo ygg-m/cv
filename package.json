@@ -5,7 +5,6 @@
   "private": true,
   "scripts": {
     "start": "npx --yes serve .",
-    "deploy": "gh-pages -d . -s \"{index.html,favicon.ico,logo192.png,logo512.png,manifest.json,robots.txt,css/styles.css,js/**,assets/**}\"",
     "serve": "serve . -l 3000",
     "cy:open": "cypress open",
     "cy:run": "cypress run",
@@ -13,7 +12,6 @@
   },
   "devDependencies": {
     "cypress": "^16.4.0",
-    "gh-pages": "^5.0.0",
     "serve": "^14.2.8",
     "start-server-and-test": "^3.0.13"
   }

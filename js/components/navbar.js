@@ -51,9 +51,17 @@ export const Navbar = () => {
     </div>
   `);
 
-  navbar
-    .querySelector("[data-lang-switch]")
-    .addEventListener("click", () => setLang(isPt ? "en" : "pt"));
+  const switchBtn = navbar.querySelector("[data-lang-switch]");
+  switchBtn.addEventListener("click", () => {
+    const next = isPt ? "en" : "pt";
+    // The page re-renders on language change, so animate the thumb first.
+    switchBtn.setAttribute("aria-checked", String(!isPt));
+    switchBtn.querySelector(".lang-switch__thumb").textContent = isPt
+      ? "EN"
+      : "BR";
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    setTimeout(() => setLang(next), reduce ? 0 : 220);
+  });
 
   return navbar;
 };

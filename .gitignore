@@ -25,3 +25,10 @@ yarn-error.log*
 # cypress
 /cypress/screenshots
 /cypress/videos
+
+# generated reports and build output
+/.lighthouseci
+/playwright-report
+/test-results
+/dist
+/_site

@@ -1,6 +1,6 @@
 export const project = [
   {
-    Thumbnail: "assets/projects/angular-todo.png",
+    Thumbnail: "assets/projects/angular-todo.webp",
     Name: "Angular To-Do w/ Authentication",
     Description: { en: "Todo App with authentication using Angular 17 and Firebase.", pt: "App de tarefas com autenticação usando Angular 17 e Firebase." },
     Tags: ["Angular", "TypeScript", "Firebase", "Tailwind CSS"],
@@ -9,7 +9,7 @@ export const project = [
     Link: "https://ygg-todo.web.app/",
   },
   {
-    Thumbnail: "assets/projects/fginputtranslator.png",
+    Thumbnail: "assets/projects/fginputtranslator.webp",
     Name: "Fight Game Input Translator",
     Description: { en: "App that converts numeral inputs into visual inputs.", pt: "App que converte inputs numéricos em inputs visuais." },
     Tags: ["React", "JavaScript", "Tailwind CSS", "React Router"],
@@ -18,7 +18,7 @@ export const project = [
     Link: "https://ygg-m.github.io/fg-input-translator/",
   },
   // {
-  //   Thumbnail: "assets/projects/yggxiv.png",
+  //   Thumbnail: "assets/projects/yggxiv.webp",
   //   Name: "Ygg XIV",
   //   Description:
   //     "Get data from xivapi.com and oprganize it to show ranking, stats and more about Guilds and Characters from Final Fantasy XIV.",
@@ -28,7 +28,7 @@ export const project = [
   //   Link: "",
   // },
   {
-    Thumbnail: "assets/projects/jspokedex.png",
+    Thumbnail: "assets/projects/jspokedex.webp",
     Name: "Pokédex",
     Description: { en: "Get data from PokéAPI to create a dynamic Pokédex.", pt: "Usa dados da PokéAPI para criar uma Pokédex dinâmica." },
     Tags: ["JavaScript", "HTML", "CSS"],
@@ -37,7 +37,7 @@ export const project = [
     Link: "https://ygg-m.github.io/js-pokedex/",
   },
   {
-    Thumbnail: "assets/projects/todo.png",
+    Thumbnail: "assets/projects/todo.webp",
     Name: "To-Do App",
     Description: { en: "Simple To-Do App to track your goals.", pt: "App de tarefas simples para acompanhar suas metas." },
     Tags: ["JavaScript", "HTML", "CSS"],
@@ -46,7 +46,7 @@ export const project = [
     Link: "https://ygg-m.github.io/to-do-app/",
   },
   {
-    Thumbnail: "assets/projects/angularblog.png",
+    Thumbnail: "assets/projects/angularblog.webp",
     Name: "Angular Blog",
     Description: {
       en: "Fun project made in Angular with the objective of learning more about the Framework.",
@@ -58,7 +58,7 @@ export const project = [
     Link: "https://ygg-m.github.io/angular-blog/",
   },
   {
-    Thumbnail: "assets/projects/angularbuzzfeed.png",
+    Thumbnail: "assets/projects/angularbuzzfeed.webp",
     Name: "Angular Buzzfeed",
     Description: {
       en: "Fun project made in Angular with the objective of learning more about the Framework.",

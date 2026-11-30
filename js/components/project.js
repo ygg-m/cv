@@ -20,7 +20,7 @@ const card = ({ Thumbnail, Name, Description, Tags, GitHub, Behance, Link }) => 
   <div class="card box">
     <div>
       <figure>
-        <img src="${esc(Thumbnail)}" alt="${esc(Name)}" />
+        <img src="${esc(Thumbnail)}" alt="${esc(Name)}" width="960" height="646" loading="lazy" decoding="async" />
       </figure>
 
       <div class="card__body">

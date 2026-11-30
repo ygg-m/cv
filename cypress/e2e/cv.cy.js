@@ -15,7 +15,10 @@ describe("CV website", () => {
 
   it("shows no uncaught errors or broken images", () => {
     cy.get("img").each(($img) => {
-      expect($img[0].naturalWidth, `${$img.attr("src")} loaded`).to.be.greaterThan(0);
+      cy.wrap($img).scrollIntoView();
+      cy.wrap($img).should(($el) => {
+        expect($el[0].naturalWidth, `${$el.attr("src")} loaded`).to.be.greaterThan(0);
+      });
     });
   });
 

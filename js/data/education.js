@@ -19,7 +19,10 @@ export const education = {
     {
       Place: "Iterasys",
       Course: [
-        { en: "Quality Assurance (QA) Certification - 2024", pt: "Certificação em Quality Assurance (QA) - 2024" },
+        {
+          en: "Quality Assurance (QA) Certification - 2024",
+          pt: "Certificação em Quality Assurance (QA) - 2024",
+        },
       ],
       Image: "assets/education/iterasys.jpg",
     },
@@ -36,7 +39,7 @@ export const education = {
     {
       Place: "Curso em Vídeo",
       Course: ["HTML5 / CSS3", "JavaScript"],
-      Image: "assets/education/cursoemvideo.png",
+      Image: "assets/education/cursoemvideo.webp",
     },
     {
       Place: "Scrimba",

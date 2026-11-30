@@ -22,6 +22,11 @@
   border: 0 solid var(--border);
 }
 html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-h);
+  /* Mandatory snap: a short pull springs back, a longer one commits. */
+  scroll-snap-type: y mandatory;
+  overscroll-behavior-y: none;
   line-height: 1.5;
   -webkit-text-size-adjust: 100%;
   font-family:
@@ -37,6 +42,20 @@ html {
     sans-serif,
     "Apple Color Emoji",
     "Segoe UI Emoji";
+}
+.app > * {
+  scroll-snap-align: start;
+}
+.app > .navbar {
+  scroll-snap-align: none;
+}
+.app > .footer {
+  scroll-snap-align: end;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 body {
   background: var(--base-100);
@@ -66,7 +85,9 @@ img {
   display: flex;
   flex-direction: column;
   align-items: center;
-  overflow-x: hidden;
+  /* clip (not hidden) so .app doesn't become the scroll container,
+     which would swallow the page's scroll-snap. */
+  overflow-x: clip;
   background: var(--base-300);
 }
 .section {
@@ -277,6 +298,55 @@ img {
   color: var(--neutral);
 }
 
+/* Language switch */
+.lang-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  width: 4.5rem;
+  height: 2rem;
+  margin: 0 1rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--neutral);
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.lang-switch:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.lang-switch__label {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  user-select: none;
+}
+.lang-switch__thumb {
+  position: absolute;
+  z-index: 2;
+  top: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  height: calc(100% - 4px);
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--neutral);
+  transition: transform 0.2s;
+}
+.lang-switch[aria-checked="true"] .lang-switch__thumb {
+  transform: translateX(100%);
+}
+
 /* ---------- Hero ---------- */
 .hero {
   display: grid;
@@ -308,7 +378,7 @@ img {
   color: var(--primary);
   text-transform: uppercase;
   user-select: none;
-  transition-duration: 0.5s;
+  transition-duration: 0.25s;
 }
 .hero__name:hover {
   color: #e5e5e5;
@@ -456,16 +526,21 @@ img {
   line-height: 1.25rem;
   user-select: none;
   transition-duration: 0.2s;
+  border: transparent 1px solid;
+  opacity: 0.75;
 }
 .badge:hover {
-  transform: scale(1.25);
+  /* transform: scale(1.25); */
+  color: var(--primary);
+  border: var(--primary) 1px solid;
+  opacity: 1;
 }
 .badge--skill {
   height: 2rem;
   padding: 0 0.875rem;
   font-size: 1.125rem;
   /* background: var(--primary); */
-  color: var(--primary);
+  /* color: var(--primary); */
 }
 .badge--tag {
   height: auto;
