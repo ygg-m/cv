@@ -216,6 +216,47 @@ img {
 .timeline__track {
   width: max-content;
 }
+.timeline-wrap {
+  position: relative;
+  min-width: 0;
+}
+.timeline-wrap::before,
+.timeline-wrap::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 1.5rem; /* stop above the scrollbar */
+  width: 4rem;
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.timeline-wrap::before {
+  left: 0;
+  border-left: 2px solid var(--primary);
+  background: linear-gradient(to right, var(--base-300), transparent);
+}
+.timeline-wrap::after {
+  right: 0;
+  border-right: 2px solid var(--primary);
+  background: linear-gradient(to left, var(--base-300), transparent);
+}
+.timeline-wrap.has-left::before,
+.timeline-wrap.has-right::after {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .timeline,
+  .timeline__job {
+    cursor: grab;
+  }
+  .timeline.is-dragging,
+  .timeline.is-dragging .timeline__job {
+    cursor: grabbing;
+    user-select: none;
+  }
+}
 .timeline__canvas {
   position: relative;
   width: calc(var(--years) * var(--year-w));
@@ -376,52 +417,54 @@ img {
   color: var(--soft);
 }
 
-/* Collapsible cards (focus to open) */
-.collapse {
+/* Course cards: details in a tooltip (hover on desktop, tap on touch) */
+.tip {
   position: relative;
   height: fit-content;
   cursor: pointer;
-  overflow: hidden;
-  display: grid;
-  grid-template-rows: auto 0fr;
-  transition:
-    grid-template-rows 0.2s,
-    outline-color 0.3s,
-    color 0.3s;
 }
-.collapse:focus,
-.collapse:focus-within {
-  grid-template-rows: auto 1fr;
+.tip:focus-visible {
+  outline: 2px solid var(--primary);
 }
-.collapse__content {
-  min-height: 0;
-  overflow: hidden;
-  padding: 0 1rem;
-}
-.collapse:focus .collapse__content,
-.collapse:focus-within .collapse__content {
-  padding-bottom: 1rem;
-}
-.collapse__content p {
-  padding: 0.25rem 0;
-  color: var(--soft);
-}
-.collapse--arrow::after {
-  content: "";
+.tip__content {
   position: absolute;
-  top: 1.9rem;
-  right: 1.4rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-100%) rotate(45deg);
-  transition: transform 0.2s;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  right: 0;
+  padding: 0.5rem 1rem;
+  background: var(--neutral);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
   pointer-events: none;
 }
-.collapse--arrow:focus::after,
-.collapse--arrow:focus-within::after {
-  transform: translateY(-50%) rotate(-135deg);
+.tip.is-open .tip__content,
+.tip:focus-visible .tip__content {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+@media (hover: hover) {
+  .tip:hover .tip__content {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+.tip.is-open {
+  z-index: 21;
+}
+.tip__content p {
+  padding: 0.25rem 0;
+  color: var(--soft);
 }
 
 /* Responsive grids */
@@ -810,6 +853,9 @@ img {
   text-transform: uppercase;
   transition-duration: 0.2s;
 }
+.toggle-btn[hidden] {
+  display: none;
+}
 .toggle-btn:hover {
   background: var(--primary);
   color: var(--neutral);
@@ -841,29 +887,67 @@ img {
   width: 100%;
 }
 
-/* Tooltip */
+/* Label that swaps to its real value on hover (grid keeps the tile width stable) */
+.swap {
+  display: inline-grid;
+  text-align: center;
+}
+.swap > span,
+.swap::after {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s;
+}
+.swap::after {
+  content: attr(data-hover);
+  opacity: 0;
+}
+@media (hover: hover) {
+  .tile:hover .swap > span {
+    opacity: 0;
+  }
+  .tile:hover .swap::after {
+    opacity: 1;
+  }
+}
+
+/* Tooltip (same look as course tips: hover on desktop, tap on touch) */
 .tooltip::before {
   content: attr(data-tip);
   position: absolute;
-  bottom: calc(100% + 4px);
+  z-index: 20;
+  top: calc(100% + 0.5rem);
   left: 50%;
-  transform: translateX(-50%);
   width: max-content;
-  max-width: 20rem;
-  padding: 0.25rem 0.5rem;
-  border-radius: 0.25rem;
+  max-width: min(20rem, 90vw);
+  padding: 0.5rem 1rem;
   background: var(--neutral);
-  color: var(--text);
-  font-size: 0.875rem;
-  line-height: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.5);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
   opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
   pointer-events: none;
-  z-index: 1;
-  transition: opacity 0.2s 0.1s;
+  transition:
+    opacity 0.15s,
+    transform 0.15s,
+    visibility 0.15s;
 }
-.tooltip:hover::before {
+.tooltip.is-open::before,
+.tooltip:focus-visible::before {
   opacity: 1;
-  transition-delay: 75ms;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+@media (hover: hover) {
+  .tooltip:hover::before {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -962,6 +1046,6 @@ img {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .grid-courses {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }

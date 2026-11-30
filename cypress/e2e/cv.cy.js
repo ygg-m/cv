@@ -70,13 +70,15 @@ describe("CV website", () => {
   describe("education", () => {
     it("lists graduations and courses", () => {
       cy.get("#Education .row--stack").should("have.length.greaterThan", 0);
-      cy.get("#Education .collapse").should("have.length.greaterThan", 0);
+      cy.get("#Education .tip").should("have.length.greaterThan", 0);
     });
 
-    it("expands a course on focus", () => {
-      cy.get("#Education .collapse").first().focus();
-      cy.get("#Education .collapse").first().find(".collapse__content p").first()
+    it("toggles the tooltip on click", () => {
+      cy.get("#Education .tip").first().click();
+      cy.get("#Education .tip").first().find(".tip__content p").first()
         .should("be.visible");
+      cy.get("#Education .tip").first().click();
+      cy.get("#Education .tip").first().find(".tip__content").should("not.be.visible");
     });
   });
 
@@ -105,20 +107,17 @@ describe("CV website", () => {
   });
 
   describe("projects", () => {
-    it("shows 3 projects, then all of them with Show More / Show Less", () => {
+    it("shows the 3 QA projects and no Show More toggle", () => {
       cy.get("#Projects .card").should("have.length", 3);
-      cy.get("[data-toggle]").should("have.text", "Show More").click();
-      cy.get("#Projects .card").should("have.length", 6);
-      cy.get("[data-toggle]").should("have.text", "Show Less").click();
-      cy.get("#Projects .card").should("have.length", 3);
+      cy.get("[data-toggle]").should("not.be.visible");
     });
 
     it("renders card details and links", () => {
       cy.get("#Projects .card").first().within(() => {
-        cy.get(".card__title").should("contain.text", "Angular To-Do");
+        cy.get(".card__title").should("contain.text", "This CV");
         cy.get(".badge--tag").should("have.length.greaterThan", 0);
         cy.get(".icon-link").should("have.attr", "href").and("include", "github.com");
-        cy.get(".card__live").should("have.attr", "href", "https://ygg-todo.web.app/");
+        cy.get(".card__live").should("have.attr", "href", "https://ygg-m.github.io/cv").and("contain.text", "You're here!");
       });
     });
   });

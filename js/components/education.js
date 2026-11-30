@@ -21,23 +21,35 @@ const graduation = ({ Place, Course, From, To, Image }) => {
 };
 
 const course = ({ Place, Course, Image }) => `
-  <div
-    class="collapse collapse--arrow box box--interactive"
-    tabindex="0"
-  >
+  <div class="tip box box--interactive" tabindex="0" role="button" aria-haspopup="true">
     <article class="row">
       ${Image ? `<img src="${esc(Image)}" alt="${esc(tr(Place))}" class="course__img" />` : ""}
       <span class="row__line">${esc(tr(Place))}</span>
     </article>
-    <div class="collapse__content">
+    <div class="tip__content" role="tooltip">
       ${trList(Course).map((item) => `<p>${esc(item)}</p>`).join("")}
     </div>
   </div>`;
 
+const wireTooltips = (root) => {
+  const tips = root.querySelectorAll(".tip");
+  tips.forEach((tip) => {
+    tip.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = !tip.classList.contains("is-open");
+      tips.forEach((o) => o.classList.remove("is-open"));
+      tip.classList.toggle("is-open", open);
+    });
+  });
+  document.addEventListener("click", () =>
+    tips.forEach((o) => o.classList.remove("is-open")),
+  );
+};
+
 export const Education = () => {
   const { Graduations, Courses } = education;
 
-  return createElement(`
+  const el = createElement(`
     <section class="section section--alt" id="Education">
       <div class="section__frame">
         <div class="section__body">
@@ -54,4 +66,6 @@ export const Education = () => {
       </div>
     </section>
   `);
+  wireTooltips(el);
+  return el;
 };

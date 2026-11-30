@@ -75,6 +75,7 @@ export const Career = () => {
       <div class="section__frame">
         <div class="section__body timeline__body">
           <h1 class="title">${t("career")}</h1>
+          <div class="timeline-wrap">
           <div class="timeline" tabindex="-1">
             <div class="timeline__track">
               <div
@@ -90,6 +91,7 @@ export const Career = () => {
                 ${placed.map((p, i) => bar(p, i, origin)).join("")}
               </div>
             </div>
+          </div>
           </div>
           <div class="timeline__detail" aria-live="polite">
             <div class="timeline__detail-inner box"></div>
@@ -181,10 +183,51 @@ export const Career = () => {
     });
   });
 
+  // Drag-to-scroll with the mouse. Touch keeps its native scrolling.
+  const timeline = section.querySelector(".timeline");
+  const wrap = section.querySelector(".timeline-wrap");
+  let drag = null;
+
+  // Edge fades tell the viewer there is more to scroll to on that side.
+  const updateEdges = () => {
+    const max = timeline.scrollWidth - timeline.clientWidth;
+    wrap.classList.toggle("has-left", timeline.scrollLeft > 1);
+    wrap.classList.toggle("has-right", timeline.scrollLeft < max - 1);
+  };
+  timeline.addEventListener("scroll", updateEdges, { passive: true });
+  window.addEventListener("resize", updateEdges);
+  updateEdges();
+  timeline.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    drag = { x: e.clientX, left: timeline.scrollLeft, moved: false };
+  });
+  timeline.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!drag.moved && Math.abs(dx) < 5) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      timeline.classList.add("is-dragging");
+      timeline.setPointerCapture(e.pointerId);
+    }
+    timeline.scrollLeft = drag.left - dx;
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    timeline.classList.remove("is-dragging");
+    // Pointer capture retargets the click that ends a drag to the timeline
+    // itself, so releasing a drag over a company never opens it.
+    drag = null;
+  };
+  timeline.addEventListener("pointerup", endDrag);
+  timeline.addEventListener("pointercancel", endDrag);
+  timeline.addEventListener("dragstart", (e) => e.preventDefault());
+
   // Start at the present: scroll the timeline to its right edge.
   requestAnimationFrame(() => {
     const timeline = section.querySelector(".timeline");
     timeline.scrollLeft = timeline.scrollWidth;
+    updateEdges();
   });
 
   return section;

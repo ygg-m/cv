@@ -16,12 +16,16 @@ const iconLink = (href, name) => `
     ${icon(name)}
   </a>`;
 
-const card = ({ Thumbnail, Name, Description, Tags, GitHub, Behance, Link }) => `
+const card = ({ Thumbnail, Name, Description, Tags, GitHub, Behance, Link, LiveLabel }) => `
   <div class="card box">
     <div>
-      <figure>
+      ${
+        Thumbnail
+          ? `<figure>
         <img src="${esc(Thumbnail)}" alt="${esc(Name)}" width="960" height="646" loading="lazy" decoding="async" />
-      </figure>
+      </figure>`
+          : ""
+      }
 
       <div class="card__body">
         <h2 class="card__title">${esc(Name)}</h2>
@@ -44,7 +48,7 @@ const card = ({ Thumbnail, Name, Description, Tags, GitHub, Behance, Link }) => 
       ${
         Link === ""
           ? `<a href="#Projects" class="card__soon">${t("soon")}</a>`
-          : `<a href="${esc(Link)}" class="card__live">${t("live")}</a>`
+          : `<a href="${esc(Link)}" class="card__live">${LiveLabel ? esc(tr(LiveLabel)) : t("live")}</a>`
       }
     </div>
   </div>`;
@@ -67,6 +71,8 @@ export const Project = () => {
 
   const cards = section.querySelector("[data-cards]");
   const toggle = section.querySelector("[data-toggle]");
+
+  toggle.hidden = project.length <= VISIBLE_COUNT;
 
   const render = () => {
     const visible = showMore ? project : project.slice(0, VISIBLE_COUNT);

@@ -7,7 +7,7 @@ const COPIED_MS = 1500;
 const tileClass =
   "tile tooltip box box--interactive";
 const socialClass =
-  "tile box box--interactive";
+  "tile tooltip box box--interactive";
 
 export const Contact = () => {
   const COPY_TIP = t("copyTip");
@@ -24,11 +24,11 @@ export const Contact = () => {
           <div class="grid-contact">
             <button class="${tileClass}" data-tip="${esc(COPY_TIP)}" data-copy>
               ${icon(Email.Icon, "tile__icon")}
-              <div>${esc(Email.Link)}</div>
+              <span class="swap" data-hover="${esc(Email.Link)}"><span>${esc(t("copyEmail"))}</span></span>
             </button>
             <a href="${esc(Phone.Link)}" class="${tileClass}" data-tip="${esc(t("whatsappTip"))}">
               ${icon(Phone.Icon, "tile__icon")}
-              ${esc(Phone.Name)}
+              <span class="swap" data-hover="${esc(Phone.Name)}"><span>${esc(t("sendMessage"))}</span></span>
             </a>
 
             <a
@@ -43,8 +43,8 @@ export const Contact = () => {
 
           <div class="socials">
             ${Social.map(
-              ({ Link, Icon }) =>
-                `<a href="${esc(Link)}" class="${socialClass}">${icon(Icon, "tile__icon--lg")}</a>`
+              ({ Name, Link, Icon }) =>
+                `<a href="${esc(Link)}" class="${socialClass}" data-tip="${esc(t(`${Name.toLowerCase()}Tip`))}">${icon(Icon, "tile__icon--lg")}</a>`
             ).join("")}
           </div>
         </div>
@@ -57,9 +57,11 @@ export const Contact = () => {
   copyButton.addEventListener("click", () => {
     copyToClipboard(Email.Link);
     copyButton.dataset.tip = t("copied");
+    copyButton.classList.add("is-open");
     clearTimeout(timeout);
     timeout = setTimeout(() => {
       copyButton.dataset.tip = COPY_TIP;
+      copyButton.classList.remove("is-open");
     }, COPIED_MS);
   });
 
