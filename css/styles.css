@@ -163,6 +163,10 @@ img {
   flex-direction: column;
   align-items: center;
 }
+.row--column {
+  flex-direction: column;
+  align-items: center;
+}
 .row__text {
   display: grid;
   gap: 0.5rem;
@@ -193,6 +197,183 @@ img {
 }
 .graduation__img {
   width: 6rem;
+}
+
+/* Career timeline (horizontal scroll) */
+.timeline__body {
+  min-width: 0;
+}
+.timeline {
+  --year-w: 16rem;
+  --line-y: 3.5rem;
+  --bar-h: 5rem;
+  --bar-gap: 1rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1.5rem;
+  scrollbar-color: var(--border) transparent;
+}
+.timeline__track {
+  width: max-content;
+}
+.timeline__canvas {
+  position: relative;
+  width: calc(var(--years) * var(--year-w));
+  height: calc(
+    var(--line-y) + 1.5rem + var(--lanes) * (var(--bar-h) + var(--bar-gap))
+  );
+  margin: 0 5rem 0 2rem;
+}
+.timeline__years {
+  list-style: none;
+}
+.timeline__year {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--at) * var(--year-w));
+  border-left: 1px dashed var(--border);
+}
+.timeline__year span {
+  position: absolute;
+  top: 0;
+  left: 0.5rem;
+  height: calc(var(--line-y) - 0.75rem);
+  display: flex;
+  align-items: flex-end;
+  font-size: 1.5rem;
+  font-weight: 300;
+  color: var(--muted);
+}
+.timeline__line {
+  position: absolute;
+  top: var(--line-y);
+  left: 0;
+  width: calc(var(--today) * var(--year-w));
+  height: 2px;
+  background: linear-gradient(to right, var(--border), var(--primary));
+}
+.timeline__today {
+  position: absolute;
+  top: 0;
+  left: calc(var(--today) * var(--year-w));
+  height: calc(var(--line-y) + 1px);
+}
+.timeline__today-label {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 0;
+  transform: translateX(-50%);
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary);
+  text-transform: uppercase;
+}
+.timeline__today-dot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  transform: translate(-50%, 50%);
+  background: var(--primary);
+  box-shadow: 0 0 0 6px rgb(255 183 3 / 0.2);
+}
+.timeline__job {
+  position: absolute;
+  top: calc(
+    var(--line-y) + 1.5rem + var(--lane) * (var(--bar-h) + var(--bar-gap))
+  );
+  left: calc(var(--from) * var(--year-w));
+  width: calc(var(--span) * var(--year-w) - 0.25rem);
+  height: var(--bar-h);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1rem 0 1.25rem;
+  overflow: hidden;
+  text-align: left;
+  background: var(--base-100);
+  outline: 1px solid var(--border);
+  transition-duration: 0.3s;
+}
+.timeline__job::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--primary);
+  opacity: 0.5;
+}
+.timeline__job:hover,
+.timeline__job.is-selected {
+  outline-color: var(--primary);
+  color: var(--primary);
+}
+.timeline__job.is-selected {
+  background: var(--neutral);
+}
+.timeline__job-img {
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  object-fit: cover;
+}
+.timeline__job-text {
+  display: grid;
+  min-width: 0;
+}
+.timeline__job-place,
+.timeline__job-role {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.timeline__job-role {
+  font-size: 0.875rem;
+  opacity: 0.7;
+}
+.timeline__detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s;
+}
+.timeline__detail.is-open {
+  grid-template-rows: 1fr;
+}
+.timeline__detail-inner {
+  min-height: 0;
+  overflow: hidden;
+  outline-width: 0;
+  transition: height 0.3s ease;
+}
+.timeline__detail-content {
+  animation: timeline-fade 0.3s ease;
+}
+@keyframes timeline-fade {
+  from {
+    opacity: 0;
+  }
+}
+.timeline__body {
+  transition: margin-top 0.3s ease;
+}
+.timeline__detail.is-open .timeline__detail-inner {
+  outline-width: 1px;
+}
+.timeline__detail .row {
+  padding-bottom: 0;
+}
+.timeline__detail-text {
+  padding: 0 1rem 1rem;
+}
+.timeline__detail-text p {
+  padding: 0.25rem 0;
+  color: var(--soft);
 }
 
 /* Collapsible cards (focus to open) */

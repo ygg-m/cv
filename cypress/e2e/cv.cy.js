@@ -81,20 +81,26 @@ describe("CV website", () => {
   });
 
   describe("career", () => {
-    it("lists jobs with role and dates", () => {
-      cy.get("#Career .collapse").should("have.length", 5);
-      cy.get("#Career .collapse").first().within(() => {
+    it("is a horizontal timeline ending in a larger Today", () => {
+      cy.get("#Career .timeline").then(($t) => {
+        expect($t[0].scrollWidth).to.be.greaterThan($t[0].clientWidth);
+      });
+      cy.get("#Career .timeline__today-label").should("contain.text", "Today");
+      cy.get("#Career .timeline__job").should("have.length", 5);
+    });
+
+    it("reveals and swaps the details when a company is clicked", () => {
+      cy.get("#Career .timeline__detail").should("not.have.class", "is-open");
+      cy.get("#Career .timeline__job").contains("SIDE").click({ force: true });
+      cy.get("#Career .timeline__detail").should("have.class", "is-open").within(() => {
         cy.contains("SIDE");
         cy.contains("Senior QA Tester");
         cy.contains(/[A-Z][a-z]{2}\/\d{4} - Today/);
       });
-    });
-
-    it("reveals the description when focused", () => {
-      const content = () => cy.get("#Career .collapse").first().find(".collapse__content");
-      content().invoke("outerHeight").should("eq", 0);
-      cy.get("#Career .collapse").first().focus();
-      content().invoke("outerHeight").should("be.greaterThan", 0);
+      cy.get("#Career .timeline__job").contains("Concentrix").click({ force: true });
+      cy.get("#Career .timeline__detail").should("contain.text", "banking systems");
+      cy.get("#Career .timeline__job").contains("Concentrix").click({ force: true });
+      cy.get("#Career .timeline__detail").should("not.have.class", "is-open");
     });
   });
 

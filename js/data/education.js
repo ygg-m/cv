@@ -4,7 +4,7 @@ export const education = {
       Place: "Anhembi Morumbi University",
       Course: { en: "Computer Science", pt: "Ciência da Computação" },
       From: new Date("2024-06-01"),
-      To: new Date("2026-12-20"),
+      To: { en: "Ongoing", pt: "Em andamento" },
       Image: "assets/education/anhembimorumbi.jpg",
     },
     // {

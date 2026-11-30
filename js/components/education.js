@@ -2,7 +2,10 @@ import { education } from "../data/education.js";
 import { createElement, esc, getMonthYear } from "../helpers.js";
 import { t, tr, trList } from "../i18n.js";
 
-const graduation = ({ Place, Course, From, To, Image }) => `
+const graduation = ({ Place, Course, From, To, Image }) => {
+  const toDate = To instanceof Date ? getMonthYear(To) : tr(To);
+
+  return `
   <article class="row row--stack box">
     <img src="${esc(Image)}" alt="${esc(tr(Place))}" class="graduation__img" />
     <div class="row__text">
@@ -11,10 +14,11 @@ const graduation = ({ Place, Course, From, To, Image }) => `
         ${esc(tr(Course))} <span class="row__tag">${t("bachelor")}</span>
       </span>
       <span class="row__line row__line--dim">
-        ${getMonthYear(From)} - ${getMonthYear(To)}
+        ${getMonthYear(From)} - ${esc(toDate)}
       </span>
     </div>
   </article>`;
+};
 
 const course = ({ Place, Course, Image }) => `
   <div
