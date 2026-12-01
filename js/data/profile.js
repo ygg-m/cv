@@ -1,6 +1,6 @@
 export const ProfileData = {
   Today: new Date(),
-  Picture: "assets/ProfilePic.jpg",
+  Picture: "assets/ProfilePic.webp",
   Personal: {
     Name: "Ygor Goulart",
     Birthday: new Date("1995-08-03"),

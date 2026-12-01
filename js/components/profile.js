@@ -137,6 +137,9 @@ export const Profile = () => {
           class="profile__photo"
           src="${esc(Picture)}"
           alt="${esc(t("profilePicAlt"))}"
+          width="568"
+          height="1200"
+          decoding="async"
         />
       </div>
     </section>

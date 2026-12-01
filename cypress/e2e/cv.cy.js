@@ -42,10 +42,12 @@ describe("CV website", () => {
       cy.get("#Contact").should("be.visible");
     });
 
-    it("has a resume link", () => {
+    it("links the resume PDF in the current language", () => {
       cy.get(".navbar__link--resume")
-        .should("have.attr", "href")
-        .and("include", "drive.google.com");
+        .should("have.attr", "href", "assets/resume/Ygor-Goulart-CV-en.pdf");
+      cy.get("[data-lang-switch]").click();
+      cy.get(".navbar__link--resume")
+        .should("have.attr", "href", "assets/resume/Ygor-Goulart-CV-pt-BR.pdf");
     });
   });
 

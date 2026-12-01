@@ -30,7 +30,9 @@ export const Navbar = () => {
           )
           .join("")}
         <a
-          href="${esc(Resume.Link)}"
+          href="${esc(Resume.Link[isPt ? "pt" : "en"])}"
+          target="_blank"
+          rel="noopener"
           class="navbar__link navbar__link--resume"
         >
           ${t("resume")}

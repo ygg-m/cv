@@ -1,6 +1,9 @@
 export const contacts = {
   Resume: {
-    Link: "https://drive.google.com/file/d/1Xzh1LSBM64ZnpV27amtfwdE3Ylkr3w-9/view?usp=share_link",
+    Link: {
+      en: "assets/resume/Ygor-Goulart-CV-en.pdf",
+      pt: "assets/resume/Ygor-Goulart-CV-pt-BR.pdf",
+    },
   },
   Contact: {
     Email: {
