@@ -7,6 +7,7 @@ import { Navbar } from "./components/navbar.js";
 import { Profile } from "./components/profile.js";
 import { Project } from "./components/project.js";
 import { onLangChange } from "./i18n.js";
+import { enablePhysics } from "./ragdoll.js";
 
 const app = document.getElementById("app");
 
@@ -23,6 +24,7 @@ const render = () => {
     Footer()
   );
   window.scrollTo({ left: scrollX, top: scrollY, behavior: "instant" });
+  enablePhysics(app);
 };
 
 onLangChange(render);

@@ -607,6 +607,44 @@ img {
 .hero__name:hover {
   color: #e5e5e5;
 }
+.hero__letter {
+  display: inline-block;
+  cursor: grab;
+  touch-action: none;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__letter {
+    cursor: default;
+    touch-action: auto;
+  }
+}
+.phys {
+  user-select: none;
+  -webkit-user-select: none;
+}
+.phys:not(a, button, .tip) {
+  cursor: grab;
+}
+.phys.is-active {
+  position: relative;
+  z-index: 5;
+  will-change: transform;
+  transition: none !important;
+}
+.phys.is-grabbed {
+  cursor: grabbing;
+  z-index: 6;
+}
+.hero__letter.is-grabbed {
+  color: #e5e5e5;
+}
+.hero__space {
+  display: inline-block;
+  width: 0.3em;
+}
 .hero__role {
   padding: 2rem 0;
   font-size: 1.875rem;

@@ -54,6 +54,15 @@ describe("CV website", () => {
       cy.get(".hero__cta").should("have.attr", "href", "#Projects").click();
       cy.location("hash").should("eq", "#Projects");
     });
+
+    it("name letters can be grabbed and return home", () => {
+      cy.get(".hero__name").should("have.attr", "aria-label", "Ygor Goulart");
+      cy.get(".hero__letter").first().as("letter")
+        .trigger("pointerdown", { pointerId: 1, pageX: 60, pageY: 60, force: true });
+      cy.get("@letter").should("have.class", "is-grabbed");
+      cy.get("@letter").trigger("pointerup", { pointerId: 1, force: true });
+      cy.get("@letter").should("not.have.class", "is-grabbed");
+    });
   });
 
   describe("profile", () => {
@@ -75,10 +84,11 @@ describe("CV website", () => {
 
     it("toggles the tooltip on click", () => {
       cy.get("#Education .tip").first().click();
-      cy.get("#Education .tip").first().find(".tip__content p").first()
-        .should("be.visible");
+      // Hover/focus also reveal the tooltip, so assert the click-driven state.
+      cy.get("#Education .tip").first().should("have.class", "is-open")
+        .find(".tip__content p").first().should("be.visible");
       cy.get("#Education .tip").first().click();
-      cy.get("#Education .tip").first().find(".tip__content").should("not.be.visible");
+      cy.get("#Education .tip").first().should("not.have.class", "is-open");
     });
   });
 
